@@ -1,8 +1,8 @@
 # World Trading 環球商旅
 
-A pixel-art RPG about world trade. You fall into the past, broke and in debt, and have to earn your own fare home as a merchant.
+A pixel-art RPG about world trade. You try to fix Granny’s old clock and end up in 1600, broke and in debt. Trade your way through seven ages, win back the clock’s seven gears, and get home in time for dinner.
 
-像素風角色扮演遊戲：你流落過去，身無分文又欠了債，要靠做買賣賺路費回家。
+像素風角色扮演遊戲：你想修好外婆的舊鐘，卻回到了 1600 年，身無分文又欠了債。在七個時代做買賣，找回七個齒輪，趕回家吃飯。
 
 ![Screenshots](docs/screenshots.png)
 
@@ -24,6 +24,8 @@ Open `index.html` in a browser. It is one file with nothing to install, and it w
 | 1973 | Oil shock and floating currencies |
 | 2026 | Supply chains, cheap or fair |
 
+- A story that joins all seven ages, with a guided first journey
+- Six players to choose from
 - Easy, Standard and Advanced levels
 - English and Traditional Chinese (Hong Kong written style)
 - 85 original tunes, one for each age and city
@@ -43,6 +45,7 @@ python3 build.py
 |---|---|
 | `src/era1600.js`, `src/era1880.js`, `src/eras/era*.js` | Cities, goods, characters and story for each age |
 | `src/engine.js`, `src/core.js`, `src/life.js` | Prices, travel, money and choices |
+| `src/plot.js` | The main story, the guided first journey and most screen words |
 | `src/ui.js`, `src/page.html` | Screens and layout |
 | `src/art.js`, `src/eras/art*.js` | Pixel art |
 | `src/music.js`, `src/tunes.js` | Music |
