@@ -1,0 +1,74 @@
+/* ---------- Voices of their own time: nobody knows the future, nobody lectures ---------- */
+{const X=(y,c)=>ERAS[y].CITY[c],wit=(y,c,out,t={})=>{const w=X(y,c).wit;w.out=out;for(const i in t)w.t[i]=t[i]},say=(y,c,i,l)=>{X(y,c).say[i][0]=l},lm=(y,c,i,l)=>{X(y,c).lm.t[i]=l},eg=(y,c,i,l)=>{X(y,c).eg.t[i][1]=l},fact=(y,g,l)=>{ERAS[y].GOODS[g].f=l},st=(y,k,a)=>{ERAS[y].STORY[k]=a},line=(y,k,i,l)=>{ERAS[y].STORY[k][i][2]=l};
+/* the people you meet */
+wit(1600,'timbuktu',['You buy paper and ink. He says the names slowly, and spells the first one twice.','你買來紙張和墨水。他慢慢唸出一個個名字，第一個還讀了兩遍。']);
+wit(1600,'nagasaki',['You find a sailor bound for Korea. He tucks the letter inside his hat.','你找到一個前往朝鮮的水手，他把信塞進帽子裏。']);
+wit(1600,'mexico',['He eats half the bread and wraps up the rest. By dawn he is gone.','他吃了一半麵包，把另一半包好。天亮時，人已經不見了。']);
+wit(1600,'surat',['You pay a messenger to ask in every town along the road. Habiba goes back to her sails, watching the gate.','你請信差沿路逐個城鎮打聽。哈比芭繼續補帆，不時望向城門。']);
+wit(1880,'sanfrancisco',['He finds the photograph in a shop window, and shows you the place where he was standing. It is just outside the frame.','他在店舖櫥窗找到那張照片，指給你看自己當時站在哪裏。剛好在畫面外面。']);
+wit(1880,'rio',['The newspaper’s fund adds the rest. Her daughter carries the paper home, held flat, like a full tray.','報館的基金補足了餘數。女兒捧着那張文書回家，小心翼翼，像捧着一盤湯。'],{2:['She asked me: Mama, how much do I cost? I went on washing.','她問我：媽媽，我值多少錢？我低頭繼續洗衣。']});
+wit(1880,'zanzibar',['You buy all her bread. She writes the price herself, slowly, and looks at it for a while.','你買下她所有的麵包。她親手寫下價錢，寫得很慢，還端詳了好一會。'],{2:['I sell bread now. I set my own price. Some days I change it twice, just to do it.','如今我賣麵包，價錢由我自己決定。有時一天改兩次，只因為我可以改。']});
+wit(1880,'sydney',['You help pay his passage. At the rail he shouts his name to the harbour. His own one.','你幫他付了船費。開船時，他靠着船欄，對着海港大喊自己的名字。是他真正的名字。']);
+wit(800,'basra',['You share your food. He eats slowly, facing the sea.','你把食物分給他。他面向大海，慢慢地吃。'],{2:['Men here talk at night. Quietly. When the foreman comes, we are asleep.','大家夜裏會說話，很小聲。工頭一來，我們就都睡着了。']});
+wit(800,'constantinople',['The money and the deed change hands. She reads the word for “free” with her finger, then asks which road goes north.','錢和字據交換了。她用手指逐個字讀出「自由」，然後問，哪一條路往北走。']);
+wit(800,'kyoto',['You pack him food for the walk home. He takes out the smallest rice cake, and saves it for his son.','你替他備好回鄉的乾糧。他挑出最小的飯糰，留給兒子。']);
+wit(1346,'hangzhou',['You pay for burn salve and a month of rice. She closes the shutters early, and sleeps.','你替她買了燙傷藥和一個月的米。那天她早早關上窗，睡了一覺。']);
+wit(1346,'kaffa',['You pay a boatman to carry word to his mother. The boy makes him repeat her name three times.','你付錢請船夫替他向母親捎口訊。少年要他把母親的名字唸三遍。']);
+wit(1346,'venice',['You give him thick gloves. He puts them on, takes them off, and folds them into his coat. “For winter.”','你送他一雙厚手套。他戴上，又脫下，摺好放進大衣，說：「冬天才用。」']);
+wit(1923,'singapore',['You read the account book aloud. Two sums were counted twice. She asks you to read that page again, louder.','你把賬簿讀出來，有兩筆錢算了兩次。她請你把那一頁再讀一遍，大聲一點。']);
+wit(1923,'hongkong',['You read it to her, twice. She asks for the page, folds it small, and hides it in her shoe.','你讀給她聽，讀了兩遍。她要了那張紙，摺得很小，藏在鞋裏。']);
+wit(1923,'shanghai',['You pay for a winter of night school. In spring she writes her whole name on the steamed-up window.','你替她交了一個冬天的夜校學費。春天來了，她在蒙上水氣的窗上，寫出自己的全名。']);
+wit(1973,'hongkong',['You pay for a year of night school. On the form she writes her own name, looks at it, and writes it again.','你替她交了一年夜校學費。她在表格上寫下自己的名字，看了看，又寫了一次。'],{1:['We’re paid by the piece. I can knot hair without looking now. On the bus my fingers keep going.','工錢按件計。我現在不用看也能織髮，坐巴士時，手指還會自己動。']});
+wit(1973,'taipei',['You pay for the clinic. She sleeps through the whole appointment.','你替她付了診金。整個看診過程，她都睡着了。'],{2:['The radios say “quality checked”. I stick that label on. Four hundred a day.','收音機貼着「品質檢定」。那張貼紙是我貼的，一天四百張。']});
+wit(1973,'kuwait',['You help him write down the dates and the unpaid months. He keeps the list in his lunch tin.','你幫他寫下日期和欠薪的月份。他把那張紙收在飯盒裏。'],{2:['I build very good walls. Come, knock on this one.','我砌的牆很結實。你來敲敲看。']});
+wit(2026,'dhaka',['You buy the safety committee’s handbooks. Next morning there is a new sign by the stairs, drawn by hand.','你替安全委員會買了手冊。第二天早上，樓梯旁邊多了一個手繪的指示牌。']);
+wit(2026,'kolwezi',['You pay a term of school fees. The boy shows her his homework. She checks it with wet hands.','你替她兒子交了一個學期的學費。兒子拿功課給她看，她雙手還是濕的，也接過來檢查。'],{2:['My boy wants to help me dig. He has a maths test on Monday.','兒子想幫我挖。他星期一要考數學。']});
+wit(2026,'accra',['You buy him a wire stripper and gloves. He strips one cable from end to end, just to look at it.','你送他一把剝線器和一雙手套。他把一條電線由頭剝到尾，只為了看看它的樣子。'],{2:['This one has a sticker on it. “Property of” somebody’s school. Do you know the place?','這部機上有張貼紙，寫着某間學校的名字。你認識那個地方嗎？']});
+X(1346,'kaffa').bro[1]=['bad','The sultan pays well for young ones. Someone will carry them. You have debts, don’t you?','蘇丹肯出好價錢買年紀小的。總有人會運。你不是欠了債嗎？'];
+/* small talk that used to point a finger */
+say(800,'basra',2,['Big estates want the salt crust scraped off new land. Look out there. Those dots are men.','大莊園要把新田的鹽殼剷走。你看遠處，那些小點都是人。']);
+say(1600,'manila',1,['They took our men upriver to cut trees for the galleons. My brother’s boat is still tied up here.','他們把男人帶到上游砍樹，用來造大帆船。我哥哥的小船，至今還綁在這裏。']);
+lm(1880,'zanzibar',2,['The market is closed. Some who were sold here sing in the choir now.','市場已經關閉。當年在這裏被賣的人，有些如今在詩歌班唱歌。']);
+say(2026,'kolwezi',2,['The trucks leave full. The road they leave on is the same road I had as a boy.','貨車滿載離開。它們走的路，跟我小時候走的一模一樣。']);
+eg(1346,'venice',3,['Many rich households here do. Peter came from very far away. He kept his name.','這裏不少富戶都有。彼得來自很遠的地方，名字倒是保留了下來。']);
+eg(1923,'shanghai',4,['And the room was smaller than the attic.','那個房間，比閣樓還要小。']);
+fact(1600,'sugar',['Boiled day and night in Brazil, by enslaved workers.','在巴西的糖廠日夜熬煮，做工的是奴隸。']);
+fact(1600,'ivory',['Carved into combs, chessmen and saints.','雕成梳子、棋子和聖像。']);
+fact(1346,'ivory',['Paris carvers wait months for a good tusk.','巴黎的雕刻師傅，為一根好象牙可以等上幾個月。']);
+fact(1880,'cigs',['Rolled by hand in Cairo. Very fashionable.','開羅人手捲製，十分時髦。']);
+/* messages from the ledger: scenes instead of sermons */
+line(800,'all',1,['Look at the seal. That’s my thumb. I wrote this to myself.','看看這個印，是我的拇指。這是我寫給自己的。']);
+line(1346,'p6',1,['That family on the quay is leaving tonight. Someone says they poisoned the wells.','碼頭那家猶太人今晚就要走。有人說，是他們在井裏下毒。']);
+line(1346,'p6',2,['Their own grandmother died of it last week.','他們家的外婆，上星期也是病死的。']);
+line(1346,'all',1,['My handwriting again. A bit shaky.','又是我的筆跡，有點抖。']);
+line(1346,'all',2,['You wrote it on a boat. Now pay up, and take {f} ducats to the clockmaker in {h}.','你是在船上寫的。好了，還清債務，帶 {f} 枚金幣去{h}找鐘錶匠吧。']);
+line(1346,'end',0,['All of them. You’ve been careful. Hold the gear.','全部都齊了，你很小心。握好齒輪。']);
+line(1346,'end',3,['Home now. And yes, wash your hands.','回家吧。沒錯，記得洗手。']);
+ERAS[1880].WORDS=[['BRING','帶'],['AN','把'],['UMBRELLA.','傘。'],['THE','湯'],['SOUP','快'],['IS','要'],['GETTING','涼'],['COLD.','了。']];
+line(1880,'land',2,['Someone sent you a telegram in {p} pieces, to {p} cities.','有人發了一封電報給你，拆成 {p} 份，寄到 {p} 個城市。']);
+line(1880,'all',0,['“Bring an umbrella. The soup is getting cold.”','「帶把傘。湯快要涼了。」']);
+line(1880,'all',1,['Sent from the post office round the corner. From me. Tonight.','從街角的郵局發出。寄件人是我，日期是今晚。']);
+line(1923,'land',2,['Someone tore {p} cheque stubs from your ledger and scattered them.','有人從你的賬簿撕走了 {p} 張支票票根，散落各地。']);
+line(1923,'p5',2,['And you, Nessie?','那你呢，阿絲？']);ERAS[1923].STORY.p5.push(['ines','happy',['My whole wage. Why are you looking at me like that?','我把工資全部放進去了。你為甚麼這樣看着我？']]);
+line(1923,'p5c',2,['And your wages?','那你的工資呢？']);ERAS[1923].STORY.p5c.push(['ines','ok',['In a biscuit tin. Gran insisted.','在餅乾罐裏。外婆堅持要這樣。']]);
+line(1923,'crash',2,['Banks lent to buy them. There’s a queue round the block, and nobody is talking.','很多人是向銀行借錢買的。銀行門外排了一條長龍，沒有人說話。']);
+line(1923,'all',1,['My signature. The ink’s still wet.','是我的簽名，墨水還未乾。']);
+line(1923,'all',2,['Then blow on it. Clear your debt, and take {f} dollars to the clockmaker in {h}.','那就吹乾它。還清債務，帶 {f} 美元去{h}找鐘錶匠吧。']);
+line(1923,'end',0,['All the stubs, one fare, no debts. A rare sight this year.','票根齊了，車費夠了，也沒有欠債。今年很少見到這樣的客人。']);
+line(1973,'all',1,['That’s my own voice. I sound older. Somebody’s stirring a pot behind me.','是我自己的聲音，老了一點。背後有人在攪動湯鍋。']);
+line(1973,'all',2,['Smells good, for a tape. Now clear your debt, and take {f} US dollars to the clockmaker in {h}.','一盒錄音帶，居然聞得到香味。還清債務，帶 {f} 美元去{h}找鐘錶匠吧。']);
+line(1973,'end',3,['Keep the tape. Your Granny has a player.','留着那盒帶吧。你外婆有錄音機。']);
+line(2026,'all',1,['The telegram, the tapes, these messages. It was me, every time.','電報、錄音帶、這些留言，原來每一次都是我。']);
+line(2026,'all',2,['Took you seven centuries to notice. Clear your debt, then take {f} dollars to the Clockmaker in {h}.','走了七個時代才發現。還清債務，帶 {f} 美元去{h}找鐘錶匠吧。']);
+line(1600,'loan2',2,['Something’s sparkling over there. Oh, and we need money. In that order.','那邊有東西在閃！對了，我們還要賺錢。先看那個閃的。']);
+line(1346,'loan2',2,['Then let’s trade. And if a road goes quiet, take another one.','那就做買賣吧。哪條路突然靜下來，就別走那一條。']);
+line(800,'loan2',2,['The bankers here turn coins into a sealed letter. Robbers hate reading.','這裏的錢莊可以把錢換成封口的匯票。強盜最討厭看字。']);
+Object.assign(ERAS[1346].U,{endl:['New line in the ledger: “Soap, two bars.”','賬簿多了一行字：「肥皂，兩塊。」']});
+Object.assign(ERAS[1923].U,{endl:['New line in the ledger: “Owed: one packet of biscuits.”','賬簿添了一行：「尚欠：餅乾一包。」']});
+Object.assign(ERAS[1973].U,{endl:['New line in the ledger: “Side B is for Granny.”','賬簿多了一行字：「B 面，留給外婆聽。」']});
+/* the notebook keeps to plain definitions */
+const les=(y,k,l)=>{if(ERAS[y].LESSON[k])ERAS[y].LESSON[k][1]=l};
+les(1346,'plague',['The roads that carry silk also carry sickness.','運送絲綢的路，也會把疾病帶來。']);
+les(2026,'fair',['Some buyers pay more once they know who made it.','有些買家知道是誰造的，就肯付多一點。']);
+les(1880,'wire',['A price from far away, before the ship brings it.','船還未到，遠方的價錢已經先到。']);
+for(const y in ERAS){const e=ERAS[y];delete e.LESSON.hidden;if(e.U)for(const k of['note','bro_me','bro_pip'])delete e.U[k];for(const c in e.CITY)delete e.CITY[c].q}}
