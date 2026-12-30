@@ -285,6 +285,12 @@ sail:g=>{sail(g,[[7,1],[13,10],[7,10]],'#fff6e0');r_(g,6,1,1,11,'#8a5430');poly(
 camel:g=>{g.save();g.scale(.38,.4);g.drawImage(camel(),0,0);g.restore()},
 mute:g=>{r_(g,2,6,3,4,'#d8e0f8');poly(g,[[5,6],[9,2],[9,14],[5,10]],'#d8e0f8');line(g,11,5,14,10,'#e0506a',2);line(g,14,5,11,10,'#e0506a',2)},
 snd:g=>{r_(g,2,6,3,4,'#d8e0f8');poly(g,[[5,6],[9,2],[9,14],[5,10]],'#d8e0f8');r_(g,11,5,1,6,'#ffd040');r_(g,13,3,1,10,'#ffd040')},
+/* credit: a tally stick split in two, one half for each side */
+tally:g=>{for(const[x,c]of[[2,'#c88a4a'],[9,'#e0b070']]){const R=ramp(c);r_(g,x,1,5,14,R[2]);r_(g,x,1,1,14,R[1]);r_(g,x+4,1,1,14,R[3])}for(const y of[3,6,9]){r_(g,4,y,3,2,'#3a2418');r_(g,9,y,3,2,'#3a2418')}r_(g,2,12,5,2,'#d0402c');r_(g,9,12,5,2,'#d0402c')},
+/* money owed: a coin going out */
+owe:g=>{ball(g,8,8,7,7,'#e07060');r_(g,4,7,8,3,'#fff6e8')},
+/* a letter of credit: folded paper under a wax seal */
+seal:g=>{r_(g,1,3,14,10,'#f0e4c0');line(g,1,3,8,9,'#a08a60',1);line(g,14,3,8,9,'#a08a60',1);ball(g,8,9,3,3,'#c8302c')},
 quest:g=>{r_(g,7,1,3,9,'#ffd040');r_(g,7,12,3,3,'#ffd040')}};
 const ICC={},iconURL=(k,c)=>ICC[k+c]||(ICC[k+c]=(()=>{const t=mk(18,18);t.translate(1,1);GI[k](t,c);t.setTransform(1,0,0,1,0,0);return outline(t).canvas.toDataURL()})());
 const ic=(k,c='',s='')=>`<img class="ic" ${s} src="${iconURL(k,c)}" alt="">`;
