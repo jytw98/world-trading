@@ -172,7 +172,7 @@ function sprite(p,dir,fr){const g=mk(20,28),S=ramp(SK[p.s]),H=ramp(p.h),C=ramp(p
  if(p.hat=='hood'){hd(3,2,14,4,K[2]);hd(5,0,9,2,K[1]);hd(3,4,2,11,K[2]);hd(15,4,2,11,K[3]);if(back)hd(3,3,14,12,K[2])}
  if(p.pack&&!side&&back){r_(g,5,15,10,8,'#a8703c');r_(g,5,15,10,1,'#d8a060');r_(g,5,19,10,1,'#6a4028')}else if(p.pack&&side)r_(g,13,15,4,7,'#a8703c');else if(p.pack){r_(g,6,15,1,5,'#a8703c');r_(g,13,15,1,5,'#6a4028')}
  outline(g);if(dir=='r'){const m=mk(20,28);m.translate(20,0);m.scale(-1,1);m.drawImage(g.canvas,0,0);return m.canvas}return g.canvas}
-const SPC=new Map(),spr=(p,d,f)=>{const k=JSON.stringify(p)+d+f;let c=SPC.get(k);if(!c)SPC.set(k,c=sprite(p,d,f));return c};
+const SPC=new Map(),spr=(p,d,f)=>{const k=JSON.stringify(p)+d+f;let c=SPC.get(k);if(!c)SPC.set(k,c=(p.rb?FAR.bot:sprite)(p,d,f));return c};
 function portrait(p,mood='ok',cut=0){const g=mk(56,56),S=ramp(SK[p.s]),H=ramp(p.h),C=ramp(p.c),T=ramp(p.c2||'#f0d890'),K=ramp(p.hc||'#c03a3a'),bg=mk(56,56),hs=p.hs;
  for(let y=0;y<56;y++)for(let x=0;x<56;x++)r_(bg,x,y,1,1,(x+y*2)%24<12?'#6f94b8':'#678cb0');
  const NH=['fringe','twist','wavy','bob','big','braid'].includes(hs);

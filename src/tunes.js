@@ -186,5 +186,7 @@ Object.assign(TUNES,{
 '2026/accra':{b:112,s:'major',r:60,l:'kalimba',l2:'voice',a:'strum',av:'guitar',d:'afro',h:[1,4,1,5],
  m:'e.ge.cd.'+'e.g.e-..',n:'jj.h.ih.'+'g.fde-..'}
 });
+TUNES['2026/losangeles']={b:104,s:'mixo',r:57,l:'guitar',l2:'synth',a:'funk',av:'epiano',d:'lofi',w:.1,h:[1,4,7,4],
+ m:'e-gh.g-e'+'c-d-e---',n:'j-ih-g-h'+'g.e.d---'};
 /* 2126: the same cities' tunes a hundred years later. The answer comes first, slower, on glass and wood. */
-{const V={'':['bell','kalimba'],hongkong:['bell','bamboo'],shenzhen:['marimba','bell'],hsinchu:['kalimba','bell'],busan:['bell','voice'],dhaka:['bamboo','kalimba'],bengaluru:['kalimba','sitar'],kolwezi:['marimba','kalimba'],antofagasta:['bamboo','bell'],rotterdam:['bell','kalimba'],accra:['kalimba','marimba']};for(const c in V){const k='2026'+(c&&'/'+c),o=TUNES[k];TUNES[k.replace('2026','2126')]={...o,b:Math.round(o.b*(o.b>105?.72:.88)),l:V[c][0],l2:V[c][1],a:'pad',d:o.p?o.d:'lofi',w:.12,m:o.n,n:o.m}}}
+{const V={'':['bell','kalimba'],hongkong:['bell','bamboo'],shenzhen:['marimba','bell'],hsinchu:['kalimba','bell'],busan:['bell','voice'],dhaka:['bamboo','kalimba'],bengaluru:['kalimba','sitar'],kolwezi:['marimba','kalimba'],antofagasta:['bamboo','bell'],rotterdam:['bell','kalimba'],accra:['kalimba','marimba'],losangeles:['epiano','bell']};for(const c in V){const k='2026'+(c&&'/'+c),o=TUNES[k];TUNES[k.replace('2026','2126')]={...o,b:Math.round(o.b*(o.b>105?.72:.88)),l:V[c][0],l2:c.length%2?'synth':V[c][1],s:({major:'lydian',mixo:'lydian',dorian:'minor'})[o.s]||o.s,a:c.length%3==1&&!o.p?'osti':'pad',av:'bell',d:o.p?o.d:'lofi',w:.12,m:o.n,n:o.m}}}

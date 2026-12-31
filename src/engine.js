@@ -5,7 +5,7 @@ const PERK={phone:'phone',umbrella:'umbrella',shoe:'shoe',coffee:'coffee',tote:'
 const OMEN=['storm','spice','silk','silver','calm'];
 let FARE=600,PESO=25.6,HARD='peso',SC=1,LOANS=[[40,.01],[70,.02],[110,.03]],CK=Object.keys(CITY);
 // switch every table to another period
-function setEra(y){ERA=ERAS[y];({GOODS,CUR,CITY,ROUTES,SHOCK,LESSON,STORY,CAST,STYLE}=ERA);CK=Object.keys(CITY);HARD=ERA.hard||'peso';PESO=ERA.HV||25.6;SC=PESO/25.6;FARE=ERA.FARE||600;LOANS=ERA.LOANS||[[40,.01],[70,.02],[110,.03]];applyLv()}
+function setEra(y){ERA=ERAS[y];if(typeof document!='undefined')document.documentElement.classList.toggle('far',y>2026);({GOODS,CUR,CITY,ROUTES,SHOCK,LESSON,STORY,CAST,STYLE}=ERA);CK=Object.keys(CITY);HARD=ERA.hard||'peso';PESO=ERA.HV||25.6;SC=PESO/25.6;FARE=ERA.FARE||600;LOANS=ERA.LOANS||[[40,.01],[70,.02],[110,.03]];applyLv()}
 let S=null,rnd=Math.random;const pick=a=>a[Math.floor(rnd()*a.length)],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),C=()=>CITY[S.city],cur=()=>C().cur;
 const roads=(c=S.city)=>ROUTES.filter(r=>r[0]==c||r[1]==c).map(r=>({to:r[0]==c?r[1]:r[0],days:Math.round(r[2]*(S.perk=='shoe'?.85:1)),kind:r[3],r}));

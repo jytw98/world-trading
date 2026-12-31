@@ -41,6 +41,11 @@ antofagasta(g){const sea=B-22;for(let y=sea;y<B;y++)for(let x=0;x<176;x++)r_(g,x
  poly(g,[[18,B-86],[32,B-104],[58,B-102],[72,B-112],[118,B-110],[132,B-98],[158,B-100],[156,B-95],[120,B-103],[72,B-105],[34,B-97]],'#f0dcb0');
  poly(g,[[12,B-4],[20,B-18],[60,B-18],[68,B-4]],'#3a3038');poly(g,[[112,B-4],[118,B-18],[158,B-18],[168,B-4]],'#3a3038');for(const[x,w]of[[8,66],[108,66]])for(let i=0;i<w;i+=5)r_(g,x+i,B-5+(i%3),4,2,'#f4f4f0');
  for(const[x,y]of[[40,B-126],[52,B-132],[140,B-122]]){line(g,x-4,y-2,x,y,'#f4f4f0');line(g,x,y,x+4,y-2,'#f4f4f0')}},
+losangeles(g,far){/* the hills, then one man's towers of wire, cement and broken plates */
+if(!far){for(let x=0;x<176;x++){const h=34+Math.sin(x/21)*9+Math.sin(x/9+2)*4;for(let y=0;y<h;y++)r_(g,x,B-22-y|0,1,1,y>h-2?'#d8b878':vn(x/7,y/5,4)>.62?'#8a9a58':'#b8a068')}for(let i=0;i<12;i++)r_(g,8+i*14,B-34-(i*7)%13,7,4,i%2?'#f4ead8':'#e8b090')}
+const C=['#3a9ad8','#e8504a','#f0c040','#4ab06a','#f4f0e4'],T=(cx,h,w)=>{for(let k=-3;k<=3;k++)for(let y=0;y<h;y++){const t=y/h,x=cx+k/3*w*Math.pow(t,.72);r_(g,x,B-h+y|0,k?1:2,1,far?(y%9<5?'#8affea':'#ffb0e8'):'#8a6a5a')}for(let y=9,i=0;y<h;y+=9,i++){const q=w*Math.pow(y/h,.72);for(let x=-q|0;x<=q;x+=1)r_(g,cx+x,B-h+y+(Math.sqrt(1-x*x/(q*q+.1))*2|0),1,2,far?'#ffffff':(x+i*2)%5==0?C[(x+i+40)%5]:'#a8826a')}for(let y=0;y<14;y++)r_(g,cx,B-h-14+y,1,1,'#a8826a');r_(g,cx-2,B-h-6,5,2,C[2]);r_(g,cx-1,B-h-14,3,3,C[1])};
+T(56,96,15);T(92,136,20);T(126,118,18);T(28,58,10);T(150,54,10);
+for(let x=8;x<168;x++){r_(g,x,B-20,1,20,h2(x>>2,1,5)>.5?'#d8a890':'#c89880');for(let y=2;y<18;y+=4)if(x%4<3)r_(g,x,B-20+y,1,3,C[h2(x>>2,y,9)*5|0])}for(let x=16;x<160;x+=26)for(let i=-8;i<=8;i++){const e=Math.sqrt(1-i*i/64)*12|0;r_(g,x+i+8,B-e,1,e,'#5a3a4a')}r_(g,8,B-22,160,2,'#f0d8c0')},
 rotterdam(g){r_(g,0,B-16,176,16,'#3f7aa8');for(let i=0;i<170;i+=14)r_(g,i+(i%4),B-12+(i%3)*3,8,1,'#a8d8e8');
  for(let i=16;i<132;i+=16){line(g,108,B-132+(i-16)/5,i-6,B-38,'#c8d0d8')}for(const x of[150,168])line(g,118,B-126,x,B-38,'#c8d0d8');
  const W='#e8ecf0',R=ramp(W);poly(g,[[88,B-16],[102,B-76],[100,B-84],[110,B-140],[120,B-138],[111,B-84],[114,B-76],[100,B-16]],(x,y)=>R[x<102?1:2]);poly(g,[[116,B-16],[108,B-72],[114,B-76],[128,B-16]],()=>R[3]);

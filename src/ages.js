@@ -14,7 +14,7 @@ const dropCargo=(g,n)=>{const x=S.cargo[g],c=x.cost*n/x.q;x.q-=n;x.cost-=c;if(x.
 /* ---- partners: three faces. Who is honest is dealt afresh each time, and only the results tell you. ---- */
 const PT={true_:{cheat:.04,slow:1.1,share:.6},slow:{cheat:.04,slow:2.1,share:.7},charm:{cheat:.32,slow:.8,share:.85}};
 function partInit(){S.pt=shuf(['true_','slow','charm']).map(t=>({t,ok:[],off:null}));S.vn=[]}
-function partOffers(){if(!has('part'))return;if(!S.pt)partInit();S.pt.forEach(p=>{if(S.vn.some(v=>v.p==S.pt.indexOf(p)))return;const c=pick(CK.filter(c=>c!=S.city&&far(S.city,c)<=(ERA.DUE?34:90)&&!sick(c)));p.off=c?{c}:null})}
+function partOffers(){if(!has('part'))return;if(!S.pt)partInit();S.pt.forEach(p=>{if(S.vn.some(v=>v.p==S.pt.indexOf(p)))return;const q=CK.filter(c=>c!=S.city&&!sick(c)).sort((a,b)=>far(S.city,a)-far(S.city,b)),nr=q.filter(c=>far(S.city,c)<=(ERA.DUE?34:90));/* a far-off town still has its nearest neighbours */const c=pick(nr.length?nr:q.slice(0,2));p.off=c?{c}:null})}
 const partLot=()=>{const g=topCargo();if(!g)return null;const q=S.cargo[g].q-rsv(g);return q<1?null:{g,n:Math.ceil(q*.3)}};
 function sendPart(i){const p=S.pt[i],l=partLot();if(!p?.off||!l||S.vn.some(v=>v.p==i))return;const c=dropCargo(l.g,l.n);S.vn.push({p:i,g:l.g,n:l.n,c:p.off.c,cost:c,by:Math.round(S.day+far(S.city,p.off.c)*PT[p.t].slow*(tuOn('part')?.9:1.5)+4),...tuTag('part')});learn('part');return S.vn[S.vn.length-1]}
 /* ---- credit: goods now, coins later. A good name opens bigger loads. ---- */
@@ -52,7 +52,7 @@ function chainTurn(m){const h=S.ch;if(!h)return;for(const g in h.p){const p=h.p[
  else if(S.day>h.by&&h.tu){S.ch=null;gift(cost/PESO);tuBad()}else if(S.day>h.by){const v=cost*.55;S.ch=null;gift(v/PESO);acct('inv',v-cost);ouch(cost-v,'line');m.push({k:'chbad',n:(cost-v)/PESO,q:h.n})}}
 /* ---- taking old things apart: no new metal is dug, so it all comes out of what people threw away ---- */
 const LOTS={phones:{n:['Old phones','舊手機'],i:['phone','#6a7488'],o:[['rgold',.45],['rcobalt',.25],['rcopper',.3]]},cells:{n:['Old car batteries','舊車電池'],i:['can','#5a8a6a'],o:[['rlithium',.45],['rcobalt',.35],['rcopper',.2]]},mills:{n:['Old wind turbines','舊風力發電機'],i:['gear','#a8b8c8'],o:[['magnet',.55],['rcopper',.45]]},servers:{n:['Old servers','舊伺服器'],i:['chip','#3a5a7a'],o:[['rgold',.4],['magnet',.2],['rcopper',.4]]}};
-function salvOffers(){S.so=[];if(!has('salv')||!GOODS.rcopper)return;for(const k of shuf(Object.keys(LOTS)).slice(0,2))S.so.push({k,cost:Math.max(26,worth()*(S.so.length?.42:.26))*PESO*(.85+rnd()*.3),q:.7+rnd()*.55})}
+function salvOffers(){S.so=[];if(!has('salv')||!GOODS.rcopper)return;/* the city that once bought the most has the most to sell again */const la=S.city=='losangeles';for(const k of shuf(Object.keys(LOTS)).slice(0,la?3:2))S.so.push({k,cost:Math.max(26,worth()*(S.so.length?.42:.26))*PESO*(.85+rnd()*.3),q:.7+rnd()*.55+(la?.12:0)})}
 /* what comes out: careful work keeps everything, fast work loses the small, dear bits */
 const lotOut=(o,m,q=o.q)=>LOTS[o.k].o.map(([g,s])=>[g,Math.round(o.cost*q*1.22*s*(m=='care'?1:g=='rcopper'?1.15:.72)/GOODS[g].b)]).filter(x=>x[1]>0),lotVal=l=>l.reduce((a,[g,n])=>a+n*GOODS[g].b,0),peekFee=o=>o.cost*.05,careDays=()=>tuOn('salv')?7:14;
 function peekLot(i){const o=S.so[i];if(!o||o.s||!spend(peekFee(o)))return;o.s=1;return o}

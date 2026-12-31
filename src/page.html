@@ -26,6 +26,11 @@ button:active:not(:disabled){transform:translateY(2px)}button:disabled{opacity:.
 .ic{width:calc(18px*var(--ik,1.2));height:calc(18px*var(--ik,1.2));image-rendering:pixelated;vertical-align:-5px;margin-right:3px}img{image-rendering:pixelated}
 .win{background:var(--win);box-shadow:0 0 0 2px #fdf6e4,0 0 0 5px var(--deep)}
 .dim{color:var(--dim)}.up{color:var(--green)}.dn{color:var(--pink)}.big{font-size:calc(var(--fs)*1.2)}
+/* 2126: light on dark glass, rounded */
+/* very short screens: the text scrolls, the buttons stay */
+@media (max-height:640px){#panel#panel #pb{min-height:96px}#act:not(.sm) .ai{max-height:calc(100dvh - 430px);min-height:112px;overflow:auto}}
+.far{--win:#251a62;--deep:#120a38;--lite:#4a3a9c;--ink:#f4f8ff;--dim:#c4baf0;--gold:#8affea;--pink:#ff9ac8;--green:#a0ff9a}
+.far button:not(.pin){background:#4a3aa8;border-radius:12px;box-shadow:inset 0 0 0 2px #8affea,inset 0 -5px #120a3880}.far .go{background:#1f7a6a}.far .go.sell{background:#b02a78}.far .hot{box-shadow:inset 0 0 0 3px #ffe060,inset 0 -6px #120a3880}.far .win{border-radius:14px;box-shadow:0 0 0 2px #8affea,0 0 0 5px var(--deep)}.far .slot.on,.far .r2 .on,.far .look.on{background:#8affea}.far #deck{border-top-color:#8affea}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #title{position:fixed;inset:0;display:grid;grid-template-rows:minmax(180px,1fr) auto;overflow:auto;z-index:9;background:var(--deep)}
 #title .art{background:#3f6fa0 center bottom/cover no-repeat;image-rendering:pixelated;min-height:180px}
