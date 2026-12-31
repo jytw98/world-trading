@@ -84,3 +84,14 @@ antofagasta:{gd:'mirror',tc:'#7ab8ff',b:[['dome','#c8d0ff',80,'#ffd860'],['cryst
 rotterdam:{gd:'deep',tc:'#ff8a5a',b:[['coil','#ff9a5a',112,'#8affea'],['bubble','#5affd0',100,'#ffe060'],['coil','#5a9aff',104,'#ffb0e0']],rc:'#2a5a8a'},
 accra:{gd:'scrap',tc:'#ffd040',b:[['patch','#e8b030',100,'#ffe060',['#e8b030','#d8483a','#2a9a6a','#f0e0c0','#3a6ad0']],['cap','#ff6a5a',92,'#ffe060'],['patch','#3a9ad8',92,'#8affea',['#3a9ad8','#ff8a5a','#f8e8c0','#8a4ab0','#5ac8a0']]],rc:'#6a4a4a'},
 losangeles:{gd:'loops',tc:'#5ae0d0',b:[['coil','#ffb05a',116,'#8affea'],['dome','#ff8ab0',84,'#ffe060'],['coil','#c07aff',104,'#ffe0a0']],rc:'#a85a7a'}};
+/* fireflies, waves and bees; and the three who trade in 2126, face to face */
+Object.assign(GI,{fly:(g,c)=>{for(const[r,a]of[[7,.18],[5,.35]]){g.globalAlpha=a;ball(g,8,9,r,r,'#fff08a')}g.globalAlpha=1;ball(g,8,10,3,3,'#ffe94a');r_(g,7,8,2,2,'#fffbd0');r_(g,6,5,4,3,'#5a4a7a');r_(g,3,4,3,3,'#c8f0ff');r_(g,10,4,3,3,'#c8f0ff')},
+wave:(g,c)=>{poly(g,[[0,15],[0,9],[4,4],[9,3],[13,6],[12,9],[9,7],[8,10],[12,12],[16,11],[16,16],[0,16]],'#3aa0d8');line(g,1,8,5,4,'#c8f4ff',1);line(g,5,4,10,3,'#c8f4ff',1);r_(g,10,8,2,2,'#e8fcff');r_(g,3,13,6,1,'#8adcf0')},
+kelp:(g,c)=>{for(const[x,k]of[[3,'#2a7a5a'],[7,'#3aa870'],[11,'#2a8a62']])for(let y=1;y<15;y++){const X=x+Math.sin(y/2+x)*1.6;r_(g,X,y,2,1,k);if(y%4==1)r_(g,X+(y%8==1?2:-2),y,2,2,'#7ad890')}},
+bee:(g,c)=>{ball(g,6,4,3,3,'#d8f0ff');ball(g,11,4,3,3,'#c0e4f8');ball(g,8,10,6,4,'#ffc83a');r_(g,6,6,2,8,'#3a2a20');r_(g,10,7,2,7,'#3a2a20');r_(g,3,9,1,1,'#1a1020');r_(g,14,10,2,1,'#3a2a20')},});
+const NATP=memoK(w=>{const g=mk(150,46);r_(g,0,0,150,46,w=='sea'?'#28306a':w=='wood'?'#1e4a4a':'#5a3a6a');for(let i=0;i<18;i++)r_(g,h2(i,1,9)*150|0,h2(i,2,9)*18|0,1,1,'#fff0a0');
+ const eye=(x,y,c)=>{ball(g,x,y,6,6,'#fff');ball(g,x+1,y+1,3,3,c);r_(g,x+1,y-1,2,2,'#fff')};
+ if(w=='sea'){for(let k=0;k<4;k++)for(let x=0;x<150;x++){const y=16+k*8+Math.sin(x/(9+k*2)+k*2)*4;r_(g,x,y,1,46,['#4ab8e8','#3a98d8','#3078c0','#285aa0'][k]);r_(g,x,y,1,1,k?'#8adcf0':'#e8fcff')}eye(62,26,'#184070');eye(86,26,'#184070');for(let i=0;i<9;i++)r_(g,69+i,36+Math.round(Math.sin(i/8*Math.PI)*2),1,1,'#e8fcff')}
+ if(w=='wood'){for(const[x,y,r,c]of[[20,30,22,'#2a8a5a'],[130,30,22,'#2a8a5a'],[48,26,22,'#3aa866'],[102,26,22,'#3aa866'],[75,24,24,'#5ac878']]){ball(g,x,y,r,r-4,c);for(let i=0;i<14;i++)r_(g,x-r*.7+h2(i,x,3)*r*1.4|0,y-r*.6+h2(i,y,4)*r|0,2,1,'#b8f0a0')}eye(64,24,'#4a2a18');eye(87,24,'#4a2a18');line(g,70,35,81,35,'#1e5a3a',1)}
+ if(w=='bee'){const bb=(x,y)=>{r_(g,x,y,5,3,'#ffc83a');r_(g,x+1,y,1,3,'#3a2418');r_(g,x+3,y,1,3,'#3a2418');r_(g,x+1,y-2,3,2,'#e0f4ff')};/* a swarm that has arranged itself into a smile */for(let i=0;i<15;i++){const a=i/14*Math.PI;bb(75-Math.cos(a)*40-2,20+Math.sin(a)*18)}for(const x of[54,94])for(const[a,b]of[[0,0],[4,3],[-4,3],[0,6]])bb(x+a-2,8+b)}
+ return g.canvas});

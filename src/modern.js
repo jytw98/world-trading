@@ -136,4 +136,4 @@ airship:g=>{ball(g,8,6,7,4,'#f4f0e4');r_(g,3,4,9,2,'#2f5a9a');r_(g,6,11,5,3,'#e8
 /* 2126: the same signs drawn in light */
 for(const k of Object.keys(GI).filter(k=>k.startsWith('a_')))GI['h_'+k.slice(2)]=g=>{const q=mk(16,16);GI[k](q);const d=q.getImageData(0,0,16,16).data;for(let y=0;y<16;y++)for(let x=0;x<16;x++){const r=(x-7.5)**2+(y-7.5)**2,i=(y*16+x)*4;if(r>62)continue;const w=k=='a_chart'?d[i+1]>200&&d[i]<140:k=='a_note'?d[i]<170&&d[i+3]:d[i]>235&&d[i+1]>235&&d[i+2]>235;r_(g,x,y,1,1,r>46?'#8affea':w?'#ffffff':y<6?'#5a3ac0':y<11?'#46309c':'#342478')}};
 const APPS={bag:'a_bag',talk:'a_talk',scale:'a_card',bed:'a_bed',book:'a_led',wire:'a_tag',chart:'a_chart',map:'a_map',heart:'a_heart'};
-const icK=k=>(typeof S!='undefined'&&S&&S.era>=2026&&(k=='page'?S.era==2026?'a_voice':'h_note':S.era>2026&&APPS[k]?APPS[k].replace('a_','h_'):APPS[k]))||k;
+const icK=k=>(typeof S!='undefined'&&S&&S.era>=2026&&(S.era>2026&&k=='coin'?'fly':k=='page'?S.era==2026?'a_voice':'h_note':S.era>2026&&APPS[k]?APPS[k].replace('a_','h_'):APPS[k]))||k;

@@ -1,8 +1,8 @@
 /* ---------- One new trading problem per age. Each is needed to finish, each can go wrong, and all of them stay. ---------- */
-const KINDS=['gap','part','cred','fwd','loan','hedge','chain','salv'];
+const KINDS=['gap','part','cred','fwd','loan','hedge','chain','salv','sea'];
 /* what the Clockmaker asks for besides pages, debt and fare: [easy, standard, advanced] */
-const ASK=[{},{part:[2,3,4]},{cred:[2,4,5]},{fwd:[2,3,4],cred:[0,1,1]},{loan:[1,2,3],fwd:[0,1,1]},{hedge:[2,4,5],loan:[0,1,1],fwd:[1,2,2]},{chain:[1,2,2],hedge:[0,1,1],fwd:[0,1,1]},{salv:[2,3,4],hedge:[0,1,1],fwd:[0,1,1]}];
-const rkOf=y=>y==FUT?7:ORDER.indexOf(y||1600),rk=()=>S&&S.nv?rkOf(S.era):0,EASE=()=>[.5,1,1.25][lv()],has=k=>S&&S.nv&&rk()>=KINDS.indexOf(k)&&k!='gap';
+const ASK=[{},{part:[2,3,4]},{cred:[2,4,5]},{fwd:[2,3,4],cred:[0,1,1]},{loan:[1,2,3],fwd:[0,1,1]},{hedge:[2,4,5],loan:[0,1,1],fwd:[1,2,2]},{chain:[1,2,2],hedge:[0,1,1],fwd:[0,1,1]},{sea:[3,4,5],salv:[1,2,2]}];
+const rkOf=y=>y==FUT?7:ORDER.indexOf(y||1600),rk=()=>S&&S.nv?rkOf(S.era):0,EASE=()=>[.5,1,1.25][lv()],has=k=>S&&S.nv&&(S.era==FUT?['part','fwd','salv','sea'].includes(k):k!='sea')&&(k=='sea'||rk()>=KINDS.indexOf(k))&&k!='gap';
 const needs=()=>{const o={};if(S&&S.nv)for(const[k,v]of Object.entries(ASK[rk()]))if(v[lv()])o[k]=v[lv()];return o},did=k=>S.k?.[k]||0,met=k=>did(k)>=(needs()[k]||0),spDone=()=>Object.keys(needs()).every(met);
 const RAMP={fare:[1,1.15,1.2,1.35,1.7,1.7,1.8,2.1],road:[.7,.65,1.05,1.15,1.65,1.75,1.8,1.6]};
 const kUp=k=>{S.k??={};S.k[k]=(S.k[k]||0)+1},kDn=(k,n)=>{S.k??={};S.k[k]=Math.max(0,(S.k[k]||0)-n)};
@@ -51,7 +51,7 @@ function chainTurn(m){const h=S.ch;if(!h)return;for(const g in h.p){const p=h.p[
  if(all&&end<=h.by&&S.day>=end){const v=chSize(h)*PARTS.reduce((a,[g])=>a+GOODS[g].b,0)*1.24;S.ch=null;gift(v/PESO);acct('inv',v-cost);kUp('chain');m.push({k:'chok',n:v/PESO,q:chSize(h)})}
  else if(S.day>h.by&&h.tu){S.ch=null;gift(cost/PESO);tuBad()}else if(S.day>h.by){const v=cost*.55;S.ch=null;gift(v/PESO);acct('inv',v-cost);ouch(cost-v,'line');m.push({k:'chbad',n:(cost-v)/PESO,q:h.n})}}
 /* ---- taking old things apart: no new metal is dug, so it all comes out of what people threw away ---- */
-const LOTS={phones:{n:['Old phones','舊手機'],i:['phone','#6a7488'],o:[['rgold',.45],['rcobalt',.25],['rcopper',.3]]},cells:{n:['Old car batteries','舊車電池'],i:['can','#5a8a6a'],o:[['rlithium',.45],['rcobalt',.35],['rcopper',.2]]},mills:{n:['Old wind turbines','舊風力發電機'],i:['gear','#a8b8c8'],o:[['magnet',.55],['rcopper',.45]]},servers:{n:['Old servers','舊伺服器'],i:['chip','#3a5a7a'],o:[['rgold',.4],['magnet',.2],['rcopper',.4]]}};
+const LOTS={phones:{n:['Old phones','舊手機'],i:['phone','#6a7488'],o:[['antique',.4],['rgold',.3],['rcopper',.3]]},cells:{n:['Old car batteries','舊車電池'],i:['can','#5a8a6a'],o:[['rlithium',.45],['rcobalt',.35],['rcopper',.2]]},mills:{n:['Old wind turbines','舊風力發電機'],i:['gear','#a8b8c8'],o:[['magnet',.55],['rcopper',.45]]},servers:{n:['Old servers','舊伺服器'],i:['chip','#3a5a7a'],o:[['antique',.35],['rgold',.3],['rcopper',.35]]}};
 function salvOffers(){S.so=[];if(!has('salv')||!GOODS.rcopper)return;/* the city that once bought the most has the most to sell again */const la=S.city=='losangeles';for(const k of shuf(Object.keys(LOTS)).slice(0,la?3:2))S.so.push({k,cost:Math.max(26,worth()*(S.so.length?.42:.26))*PESO*(.85+rnd()*.3),q:.7+rnd()*.55+(la?.12:0)})}
 /* what comes out: careful work keeps everything, fast work loses the small, dear bits */
 const lotOut=(o,m,q=o.q)=>LOTS[o.k].o.map(([g,s])=>[g,Math.round(o.cost*q*1.22*s*(m=='care'?1:g=='rcopper'?1.15:.72)/GOODS[g].b)]).filter(x=>x[1]>0),lotVal=l=>l.reduce((a,[g,n])=>a+n*GOODS[g].b,0),peekFee=o=>o.cost*.05,careDays=()=>tuOn('salv')?7:14;
@@ -59,7 +59,7 @@ function peekLot(i){const o=S.so[i];if(!o||o.s||!spend(peekFee(o)))return;o.s=1;
 function takeLot(i){const o=S.so[i];if(!o||S.sv||!spend(o.cost))return;S.so.splice(i,1);S.sv={...o,...tuTag('salv')};learn('salv');return S.sv}
 /* materials go into the bag; what doesn’t fit is sold on the spot for a little less */
 function giveLot(v,m){const l=lotOut(v,m),t=lotVal(l),sum=Math.max(1,t);let left=0;for(const[g,n]of l){const k=clamp(Math.floor(space()/GOODS[g].w),0,n),c=v.cost*n*GOODS[g].b/sum;if(k){const x=S.cargo[g]||(S.cargo[g]={q:0,cost:0});x.q+=k;x.cost+=c*k/n}if(k<n){const r=(n-k)*GOODS[g].b*.9;left+=r;gift(r/PESO);acct('inv',r-c*(n-k)/n)}}const ok=t>=v.cost;if(ok)kUp('salv');else if(v.tu)tuBad();else ouch(v.cost-t,'lot');S.sv=null;return{ok,ls:l,left,wv:t,pd:v.cost}}
-function cutLot(m){const v=S.sv;if(!v||v.m)return;if(m=='care'){v.m=m;v.by=Math.round(S.day+careDays());return{wait:v.by}}return giveLot(v,m)}
+function cutLot(m){const v=S.sv;if(!v||v.m)return;if(m=='care'){v.m=m;v.by=Math.round(S.day+careDays());return{wait:v.by}}if(fut()&&!v.tu)S.sulk=4;return giveLot(v,m)}
 function salvTurn(m){const v=S.sv;if(!v||!v.m||S.day<v.by)return;m.push({k:'svok',...giveLot(v,'care')})}
 /* everything still out in the world, so the accounts stay honest */
 const agesW=()=>!S||!S.nv?0:-(S.crd?.a||0)-bkOwe()-(S.mg||0)+(S.vn||[]).reduce((a,v)=>a+v.cost,0)+(S.iv||[]).reduce((a,v)=>a+v.cost,0)+(S.sv?.cost||0)+(S.ch?Object.values(S.ch.p).reduce((a,p)=>a+p.a,0):0);
@@ -80,7 +80,7 @@ function agesTurn(d){const m=[];if(!S.nv)return m;S.vn??=[];S.iv??=[];S.fh??={};
  return m}
 /* money markets move harder once currencies float */
 function agesPass(d){if(!has('hedge'))return;S.dr??={};for(const c in CUR)if(c!=HARD){if(S.dr[c]==null||rnd()<d/90)S.dr[c]=(rnd()-.5)*.012;S.fx[c]=clamp((S.fx[c]||0)+S.dr[c]*d+(rnd()-.5)*.38*Math.sqrt(d/20)*(rk()>5?.7:1),-.36,.36)}}
-function agesArrive(){if(!S.nv)return;S.vn??=[];S.iv??=[];partOffers();credOffer();hedgeOffers();salvOffers();tuOffer()}
+function agesArrive(){if(!S.nv)return;S.vn??=[];S.iv??=[];partOffers();credOffer();hedgeOffers();salvOffers();futArrive();tuOffer()}
 /* ---- a guided first try. The first deal of each kind in an age is small, and Pepper covers it if it fails. ---- */
 const TUK=['part','cred','fwd','loan','hedge','chain','salv'],tuOn=k=>S.tut&&S.tut.k==k&&S.tut.safe,tuTag=k=>{if(!S.tut||S.tut.k!=k)return{};S.tut.x=1;return S.tut.safe?{tu:1}:{}},tuBad=()=>{if(S.tut)S.tut.bad=1};
 const tuBusy=k=>({part:()=>S.vn.length>0,cred:()=>!!S.crd,fwd:()=>S.fw.length>0,loan:()=>!!S.bk,hedge:()=>S.iv.length>0,chain:()=>!!S.ch,salv:()=>!!S.sv})[k]();
