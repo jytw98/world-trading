@@ -26,6 +26,7 @@ Open `index.html` in a browser. It is one file with nothing to install, and it w
 
 - Each age adds a new problem you must solve to finish, and the earlier ones stay in play
 - A story that joins all seven ages, with a guided first journey
+- A short picture demo of each new idea at the start of every age after 1600, which can be watched again
 - A guided first try for each new trading system, which Pepper covers if it goes wrong
 - A goods page in the ledger: what each city you know sells and wants, with the last prices seen
 - Six players to choose from

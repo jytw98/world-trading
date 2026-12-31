@@ -41,6 +41,10 @@ lvd0:['Small debts and long deadlines. Pepper points out good prices.','債務�
 fairq:['Usual price','一般貨'],fairy:['Maker named +15%','註明工匠 +15%'],askw:['Buyers here ask who made it','這裏的買家會問是誰造的'],
 i4:['Every captain on this quay pays in. Last month it was my turn to be paid.','碼頭上每個船長都有份出錢。上個月，輪到我獲賠。'],
 newn:['New in your notebook','筆記簿有新內容'],
+/* picture shows */
+tuwait:['You need a little more money first. Trade as usual. I’ll tell you when it’s time.','錢還差一點。你先照常做買賣，夠錢了我就告訴你。'],dmq:['Something new here: {t}. Watch this first.','這裏有新玩意：{t}。先看看怎樣玩。'],dmn:['Next','下一步'],dmb:['Back','上一步'],dma:['Again','再看一次'],dmx:['Got it','明白了'],dmw:['Watch','看示範'],dmt:['Try it','做一次'],
+hsec1:['Your bills','你的匯單'],hsec2:['Bills you can take','可以接的匯單'],hq1:['Pay {a} today','今天付 {a}'],hq2:['On {d}, get {n}','{d}收 {n}'],hq3:['At today’s rate: {x} ({p})','照今天的匯率：{x}（{p}）'],hsafe:['Locked: you’ll get {x} ({p})','已鎖定，一定收到 {x}（{p}）'],hrisk:['Not locked. This number will change.','未鎖定，這個數目會變。'],
+chsum:['Parts cost about {a}. On time, you get {b}.','零件約 {a}。準時完成，收 {b}。'],chn:['{n} of 4 parts ordered','已訂 {n} / 4 種零件'],chall:['All ordered. The phones will sell by themselves.','全部訂好了。到齊之後，手機會自動完成和賣出。'],chgo:['To ship or fly it, go to {c}','想船運或空運，要去{c}'],chd2:['here by {d}','{d}到'],
 /* guided first tries */
 tuq:['{t}? I’ll do one with you, a small one. If it goes wrong, I pay.','{t}這一招，我陪你做一次，先來宗小的。出了錯，算我的。'],tuy:['Show me','教我'],tun:['I’ll work it out','我自己來'],tunr:['If you change your mind, open the ledger and look under Tips.','想學的時候，翻開賬簿的「小貼士」，隨時可以找我。'],tus:['Skip','跳過'],tuh:['Show me how','邊做邊學'],tubad:['Too late this time. I’ve settled it, so you lost nothing. Try again whenever you like.','這次趕不及。我已經替你擺平，你沒有損失。想再試，隨時可以。'],
 tu_ex:['Open the {x}: {t}','到{x}看看{t}'],tu_full:['Your bag is full. Sell something first','行囊滿了，先賣掉一些貨'],tu_poor:['You need more cash first','手上的錢不夠，先賺一點'],

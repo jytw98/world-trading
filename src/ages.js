@@ -41,12 +41,14 @@ function lockBill(i){const v=S.iv[i];if(!v||v.k||S.iv.some(x=>x.k))return;const 
 const PARTS=[['chips','hsinchu'],['screens','busan'],['batteries','shenzhen'],['apps','bengaluru']],LINE='shenzhen';
 const chOn=()=>has('chain')&&CITY[LINE]&&GOODS.chips;
 function bookLine(){if(S.ch)return;const u=PARTS.reduce((a,[g])=>a+GOODS[g].b,0),n=tuOn('chain')?1:clamp(Math.round(Math.max(60,worth())*PESO*.55/u),1,14);S.ch={n,by:S.day+[80,58,50][lv()]+(tuOn('chain')?40:0),p:{},...tuTag('chain')};learn('chain');return S.ch}
-const partCost=(g,m)=>S.ch.n*GOODS[g].b*(m=='here'?.72:m=='air'?1.05:1.0);
+/* the practice batch is half a case, so a beginner can afford it */const chSize=h=>h.n*(h.tu?.5:1);
+const partCost=(g,m)=>chSize(S.ch)*GOODS[g].b*(m=='here'?.72:m=='air'?1.05:1.0);
+const partDays=(g,m)=>{const c=PARTS.find(p=>p[0]==g)[1],d=c==LINE?1:far(c,LINE)*1.1;return Math.round(m=='air'?3:m=='here'?d+2:d+8)};
 /* here = by sea from the maker; air = from the maker, fast and dear; agent = from anywhere, someone else picks the ship */
-function orderPart(g,m){if(!S.ch||S.ch.p[g])return;const c=PARTS.find(p=>p[0]==g)[1],a=partCost(g,m);if(!spend(a))return;const d=c==LINE?1:far(c,LINE)*1.1,by=S.day+Math.round(m=='air'?3:m=='here'?d+2:d+8),late=!S.ch.tu&&m!='air'&&c!=LINE&&rnd()<[.12,.25,.32][lv()]*(m=='agent'?1.7:1)?Math.round(8+rnd()*14):0;S.ch.p[g]={by,late,m,a};return a}
+function orderPart(g,m){if(!S.ch||S.ch.p[g])return;const c=PARTS.find(p=>p[0]==g)[1],a=partCost(g,m);if(!spend(a))return;const by=S.day+partDays(g,m),late=!S.ch.tu&&m!='air'&&c!=LINE&&rnd()<[.12,.25,.32][lv()]*(m=='agent'?1.7:1)?Math.round(8+rnd()*14):0;S.ch.p[g]={by,late,m,a};return a}
 function chainTurn(m){const h=S.ch;if(!h)return;for(const g in h.p){const p=h.p[g];if(p.late&&S.day>=p.by){p.by+=p.late;p.late=0;m.push({k:'chlate',g,n:p.by-S.day})}}
  const all=PARTS.every(([g])=>h.p[g]),end=all?Math.max(...PARTS.map(([g])=>h.p[g].by+h.p[g].late)):1e9,cost=Object.values(h.p).reduce((a,p)=>a+p.a,0);
- if(all&&end<=h.by&&S.day>=end){const v=h.n*PARTS.reduce((a,[g])=>a+GOODS[g].b,0)*1.24;S.ch=null;gift(v/PESO);acct('inv',v-cost);kUp('chain');m.push({k:'chok',n:v/PESO,q:h.n})}
+ if(all&&end<=h.by&&S.day>=end){const v=chSize(h)*PARTS.reduce((a,[g])=>a+GOODS[g].b,0)*1.24;S.ch=null;gift(v/PESO);acct('inv',v-cost);kUp('chain');m.push({k:'chok',n:v/PESO,q:chSize(h)})}
  else if(S.day>h.by&&h.tu){S.ch=null;gift(cost/PESO);tuBad()}else if(S.day>h.by){const v=cost*.55;S.ch=null;gift(v/PESO);acct('inv',v-cost);ouch(cost-v,'line');m.push({k:'chbad',n:(cost-v)/PESO,q:h.n})}}
 /* everything still out in the world, so the accounts stay honest */
 const agesW=()=>!S||!S.nv?0:-(S.crd?.a||0)-bkOwe()-(S.mg||0)+(S.vn||[]).reduce((a,v)=>a+v.cost,0)+(S.iv||[]).reduce((a,v)=>a+v.cost,0)+(S.ch?Object.values(S.ch.p).reduce((a,p)=>a+p.a,0):0);
@@ -76,7 +78,7 @@ function tuStart(k){S.vn??=[];S.iv??=[];S.tut={k,safe:!S.tud?.[k]&&!tuBusy(k)?1:
 function tuOffer(){const u=S.tut;if(!u||u.x||!u.safe)return;
  if(u.k=='cred'){S.cban=0;S.co=null;credOffer();if(S.co){const o=S.co,p=o.a/o.n;o.n=Math.min(o.n,3);o.a=p*o.n;o.d+=30}}
  if(u.k=='part'&&!S.pt?.some(p=>p.off))partOffers();
- if(u.k=='hedge'){if(!S.io?.length)hedgeOffers();const o=S.io?.sort((a,b)=>a.cost-b.cost)[0];if(o&&!o.tu){const f=Math.max(20*SC,worth()*.12)*PESO/o.cost;if(f<1){o.cost*=f;o.n*=f}o.d=Math.min(o.d,18);o.tu=1}}
+ if(u.k=='hedge'){if(!S.io?.length)hedgeOffers();const o=S.io?.sort((a,b)=>a.cost-b.cost)[0];if(o&&!o.tu){const f=Math.min(Math.max(20*SC,worth()*.12)*PESO,all_()*.5)/o.cost;if(f<1){o.cost*=f;o.n*=f}o.d=Math.min(o.d,18);o.tu=1}}
  if(u.k=='fwd'&&!S.fo.some(o=>o.tu)){let b=null;for(const g of C().make)for(const r of roads()){if(sick(r.to)||CITY[r.to].make.includes(g))continue;const v=mid(r.to,g)/mid(S.city,g);if(!b||v>b.v)b={v,g,r}}if(b){const g=b.g,n=clamp(Math.min(3,Math.floor(coins()*.4/mid(S.city,g)),Math.floor(space()/GOODS[g].w)),1,3);S.fo.unshift({c:b.r.to,g,n,p:Math.max(mid(b.r.to,g)*1.05,mid(S.city,g)*1.3),by:Math.round(S.day+b.r.days*3+40),tu:1});S.fo=S.fo.slice(0,3)}}}
 /* what to do now: words, whom to see, which button, which goods, which city */
 function tuStep(){const u=S&&S.tut;if(!u)return null;const k=u.k,ex=(t,b,o)=>({t,n:'ex',b,o}),need=t=>({t,n:Object.keys(S.cargo).length?'market':'inn'});
@@ -85,8 +87,8 @@ function tuStep(){const u=S&&S.tut;if(!u)return null;const k=u.k,ex=(t,b,o)=>({t
   if(S.trips<=c.t||have_&&S.city!=c.to&&c.c==S.city)return{t:'go',n:'travel',c:c.to,o:{g,c:c.to}};if(have_&&!forSale().includes(g))return{t:'sell',n:'market',g,o:{g}};return all_()>=c.a?ex('cred3','[data-a=crpay]'):{t:'poor',n:Object.keys(S.cargo).length?'market':'inn'}}
  if(k=='fwd'){const o=S.fw.find(o=>o.tu)||(u.x?S.fw[0]:0);if(!u.x)return ex('fwd1','[data-a=sfw]');if(!o)return null;const q=S.cargo[o.g]?.q||0,z={n:o.n,g:o.g,c:o.c};return q<o.n?forSale().includes(o.g)?{t:'fwd2',n:'market',g:o.g,o:{...z,n:o.n-q}}:{t:'fwd3',n:'travel',o:z}:S.city!=o.c?{t:'fwd3',n:'travel',c:o.c,o:z}:ex('fwd4','[data-a=dfw]:not([disabled])')}
  if(k=='loan'){const b=S.bk;if(!u.x)return ex('loan1','[data-a=bborrow]');if(!b||S.trips<=b.t)return null;return all_()>=bkOwe()?ex('loan3','[data-a=bpay]'):null}
- if(k=='hedge'){const i=S.iv.findIndex(v=>v.tu);if(!u.x)return all_()<(S.io?.[0]?.cost||0)?{t:'poor',n:Object.keys(S.cargo).length?'market':'inn'}:ex('hedge1','[data-a=htake]');const v=S.iv[i<0?0:i];return!v||S.iv.some(v=>v.k)||all_()<lockFee(v)?null:ex('hedge2',`[data-a=hlock][data-v="${Math.max(0,i)}"]`)}
- if(k=='chain'){const h=S.ch;if(!u.x)return ex('chain1','[data-a=chbook]');if(!h)return null;const p=PARTS.find(([g])=>!h.p[g]);if(!p)return null;const m=p[1]==S.city?'here':'agent';return all_()<partCost(p[0],m)?{t:'poor',n:Object.keys(S.cargo).length?'market':'inn'}:ex('chain2',`[data-a=chord][data-v="${p[0]}|${m}"]`,{g:p[0]})}
+ if(k=='hedge'){const i=S.iv.findIndex(v=>v.tu);if(!u.x)return!S.io?.length||all_()<S.io[0].cost?null:ex('hedge1','[data-a=htake]');const v=S.iv[i<0?0:i];return!v||S.iv.some(v=>v.k)||all_()<lockFee(v)?null:ex('hedge2',`[data-a=hlock][data-v="${Math.max(0,i)}"]`)}
+ if(k=='chain'){const h=S.ch;/* wait until all four parts can be paid for */if(!u.x)return u.safe&&all_()<PARTS.reduce((a,[g])=>a+GOODS[g].b,0)*.52?null:ex('chain1','[data-a=chbook]');if(!h)return null;const p=PARTS.find(([g])=>!h.p[g]);if(!p)return null;const m=p[1]==S.city?'here':'agent';return all_()<partCost(p[0],m)?Object.keys(S.cargo).length?{t:'poor',n:'market'}:null:ex('chain2',`[data-a=chord][data-v="${p[0]}|${m}"]`,{g:p[0]})}
  return null}
 const tuDone=()=>{const u=S.tut;return u&&u.x&&(!tuBusy(u.k)||u.safe&&(u.k=='part'&&!S.vn.some(v=>v.tu)||u.k=='hedge'&&!S.iv.some(v=>v.tu)||u.k=='fwd'&&!S.fw.some(o=>o.tu)))};
 /* everything promised for a date, soonest first */
