@@ -18,7 +18,7 @@ function newGame(name,look,perk,era=1600,legacy=null,level=1,gd=0){S=null;setEra
 /* cities whose buyers want to know who made it */
 const asks=c=>mech().fair&&['rotterdam','hsinchu','busan','antofagasta','hongkong'].includes(c);
 const gift=n=>S.purse[HARD]=(S.purse[HARD]||0)+n;
-const ride=r=>{const R=mech().ride;if(!R||r.kind!='sea')return R?{...r,fm:1.7,v:mech().land}:r;const q=R[S.sail?1:0];return{...r,sd:q[0]>=1||q[2]=='plane'?r.days:Math.max(1,r.days*q[0]),days:Math.max(1,Math.round(r.days*q[0])),fm:q[1],v:q[2],sail:S.sail}};
+const ride=r=>{const R=mech().ride;if(!R||r.kind!='sea')return R?{...r,fm:1.7,v:mech().land}:r;const q=R[S.sail?1:0];return{...r,sd:q[0]>=1||/plane|airship/.test(q[2])?r.days:Math.max(1,r.days*q[0]),days:Math.max(1,Math.round(r.days*q[0])),fm:q[1],v:q[2],sail:S.sail}};
 const borrow=(n,r)=>{S.debt+=n;S.rate=[0,r,r+.02][lv()];S.purse[cur()]=have()+loc(n*PESO);learn('lever')};
 function repay(p){p=Math.min(p,S.debt);const h=Math.min(p,S.purse[HARD]||0);let r=Math.min(p-h,loc(1)?(avail()-(S.purse[HARD]||0)*(cur()==HARD?1:rate(HARD,cur())))/loc(PESO):0);if(r<1e-6)r=0;p=h+r;if(!(p>0))return 0;if(h)S.purse[HARD]-=h;if(r){const k=S.purse[HARD]||0;if(cur()!=HARD)delete S.purse[HARD];cover(loc(r*PESO)*.999999);S.purse[cur()]=Math.max(0,have()-loc(r*PESO));if(k&&cur()!=HARD)S.purse[HARD]=k}S.debt-=p;if(S.debt<.5)S.debt=0;learn('interest');return p}
 function grab(){const p=Math.min(S.debt,coins()*.25/PESO);takeG(p*PESO);S.debt-=p;learn('interest');return p}
@@ -57,8 +57,8 @@ function shock(){const c=pick(CK),x=CITY[c],r=rnd();let s;
  if(s.k=='wreck'&&(inland(s.c)||!ROUTES.some(r=>(r[0]==s.c||r[1]==s.c)&&r[3]=='sea')))s.k='wed';if(S.shocks.some(z=>z.c==s.c&&z.g==s.g))return;s.d=S.day;s.u=S.day+Math.floor((90+rnd()*120)*(ERA.SH||1));S.shocks.unshift(s);if(s.l)learn(s.l);return s}
 function lose(g,f,ins){const x=S.cargo[g];if(!x)return null;const n=Math.max(1,Math.round(x.q*f)),c=x.cost*n/x.q;x.q-=n;x.cost-=c;if(!x.q)delete S.cargo[g];let back=0;ouch(ins?c*.1:c,'road');if(ins){back=c*.9/PESO;gift(back)}acct('loss',back*PESO-c);learn('risk');return{g,n,back}}
 function depart(r,ins){if(S.trip)return;const f=fareG(r)+(ins?insG(r):0);if(!canPay(loc(f)))return;closeLeg();cover(loc(f));S.purse[cur()]=Math.max(0,have()-loc(f));acct('fare',-f);
- const x=rnd(),big=Object.keys(S.cargo).sort((a,b)=>S.cargo[b].cost-S.cargo[a].cost)[0],k=clamp(r.days/60,.4,1.4)*(S.omen=='storm'?1.6:S.omen=='calm'?.4:1)*[.5,1,1.25][lv()]*(r.v=='plane'?.6:1)*(S.nv?RAMP.road[rk()]:1),a=.13*k,ra=.09*k*(rk()==2?1.7:1);
- let e={k:'calm'};if(big&&x<a)e={k:'storm',g:pick(Object.keys(S.cargo)),f:(.2+rnd()*.25)*(S.perk=='umbrella'?.5:1)};else if(x<a+ra)e={k:'raid',g:big||''};else if(x>.86)e={k:'fast'};else if(x>.76)e={k:'slow'};else if(x>.62)e={k:'tip'};else if(x>.5)e={k:'chest'};if(r.v=='plane'&&(e.k=='raid'||e.k=='chest'))e={k:'calm'};
+ const x=rnd(),big=Object.keys(S.cargo).sort((a,b)=>S.cargo[b].cost-S.cargo[a].cost)[0],k=clamp(r.days/60,.4,1.4)*(S.omen=='storm'?1.6:S.omen=='calm'?.4:1)*[.5,1,1.25][lv()]*(/plane|airship/.test(r.v)?.6:1)*(S.nv?RAMP.road[rk()]:1),a=.13*k,ra=.09*k*(rk()==2?1.7:1);
+ let e={k:'calm'};if(big&&x<a)e={k:'storm',g:pick(Object.keys(S.cargo)),f:(.2+rnd()*.25)*(S.perk=='umbrella'?.5:1)};else if(x<a+ra)e={k:'raid',g:big||''};else if(x>.86)e={k:'fast'};else if(x>.76)e={k:'slow'};else if(x>.62)e={k:'tip'};else if(x>.5)e={k:'chest'};if(/plane|airship/.test(r.v)&&(e.k=='raid'||e.k=='chest'))e={k:'calm'};
  if(S.gd&&S.trips<3){e={k:'calm'};if(!S.trips)e={k:'plot'};else if(S.trips==1)e={k:'rob',g:big||''};else if(big&&ins)e={k:'storm',g:big,f:.3}}S.infree=0;
  if(ins)learn('risk');if(r.days>=(ERA.LONG||75))learn('opp');if(mech().ride)learn(ERA.LESSON.box&&r.v=='cargo'?'box':'steam');if(Object.keys(S.cargo).length>=3)learn('diverse');
  S.trip={to:r.to,days:r.days,kind:r.kind,ins:!!ins,v:r.v,e};return S.trip}

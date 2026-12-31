@@ -15,9 +15,10 @@ const outline=(g,c='#1a1430')=>{const {width:w,height:h}=g.canvas,d=g.getImageDa
 /* ground: one big hand-laid texture per town */
 const GROUND={cobble:['#6f7486',5.2],warm:['#a08a78',5.4],brick:['#a8745c',5],flag:['#8d9196',8],sand:['#dcb878',0],earth:['#b08a5c',0],dust:['#cfa06a',0]};
 const GRASS={green:['#8fb84a'],lush:['#5fa84c'],dry:['#b8b257'],sand:['#e4c98a']};
-function ground(W,H,kind,grass,seed,isG){const g=mk(W,H),im=g.createImageData(W,H),d=im.data,[c,cs]=GROUND[kind],R=ramp(c).map(hx),G=ramp(GRASS[grass][0]).map(hx);
+function ground(W,H,kind,grass,seed,isG){const g=mk(W,H),im=g.createImageData(W,H),d=im.data,[c,cs,pt]=GROUND[kind],R=ramp(c).map(hx),G=ramp(GRASS[grass][0]).map(hx);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let p;const e=isG(x,y);
   if(e>0){const t=vn(x/9,y/7,seed+5)*.7+h2(x,y>>1,seed)*.55+(h2(x,y,seed+2)>.93?.4:0)-(e<2?.35:0);p=G[t>.98?0:t>.72?1:t>.3?2:t>.1?3:4]}
+  else if(pt){/* laid paving: s slabs, p planks, m slabs with moss in the joints */const Y=Math.floor(y/cs),k=pt=='p'?cs*7:cs*2,o=pt=='p'?h2(Y,3,seed)*k|0:pt=='g'||pt=='m'?0:(Y&1)*cs,X=Math.floor((x+o)/k),jx=(x+o)%k,jy=y%cs,bi=h2(X,Y,seed+9),mo=pt=='m'&&vn(x/11,y/9,seed+2)>.62;const E=jx==k-1||jy==cs-1;let t=E?pt=='p'?3:9:jy==0||jx==0?1:pt=='p'&&h2(x>>3,y,seed)>.86?3:2;p=e<0?[232,234,238]:mo&&(E||h2(x>>1,y>>1,seed)>.72)?G[h2(x,y,3)>.5?2:3]:(t==9?R[2].map((v,i)=>v*.72+R[3][i]*.28):t==1?R[2].map((v,i)=>v*.7+R[1][i]*.3):R[t]).map(v=>v*(.955+bi*.08)+(vn(x/40,y/40,seed)-.5)*7)}
   else if(cs){let b=9e9,b2=9e9,bi=0,bx=0,by=0;const X=Math.floor(x/cs),Y=Math.floor(y/(cs*.86));for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const u=X+i,v=Y+j,px=(u+.5+(h2(u,v,seed)-.5)*.75+(v&1)*.3)*cs,py=(v+.5+(h2(u,v,seed+1)-.5)*.7)*cs*.86,q=Math.hypot(x-px,y-py);if(q<b){b2=b;b=q;bi=h2(u,v,seed+9);bx=x-px;by=y-py}else if(q<b2)b2=q}
    const k=b2-b;let t=k<1?4:k<1.9&&(bx+by>0)?3:bx+by<-1.6&&k>1?1:2;if(t==2&&bi>.75)t=1;else if(t==2&&bi<.22)t=3;if(t==1&&bi<.3)t=2;p=R[t].map((v,i)=>v*(.93+bi*.12)+(vn(x/40,y/40,seed)-.5)*14)}
   else{const n=vn(x/14,y/6,seed)*.6+vn(x/4,y/3,seed+3)*.25+h2(x,y,seed)*.3;p=R[n>.86?1:n>.3?2:n>.22?3:2]}
@@ -292,5 +293,5 @@ owe:g=>{ball(g,8,8,7,7,'#e07060');r_(g,4,7,8,3,'#fff6e8')},
 /* a letter of credit: folded paper under a wax seal */
 seal:g=>{r_(g,1,3,14,10,'#f0e4c0');line(g,1,3,8,9,'#a08a60',1);line(g,14,3,8,9,'#a08a60',1);ball(g,8,9,3,3,'#c8302c')},
 quest:g=>{r_(g,7,1,3,9,'#ffd040');r_(g,7,12,3,3,'#ffd040')}};
-const ICC={},iconURL=(k,c)=>ICC[k+c]||(ICC[k+c]=(()=>{const t=mk(18,18);t.translate(1,1);GI[k](t,c);t.setTransform(1,0,0,1,0,0);return outline(t).canvas.toDataURL()})());
+const ICC={},iconURL=(k,c)=>(k=icK(k),ICC[k+c])||(ICC[k+c]=(()=>{const t=mk(18,18);t.translate(1,1);GI[k](t,c);t.setTransform(1,0,0,1,0,0);return outline(t).canvas.toDataURL()})());
 const ic=(k,c='',s='')=>`<img class="ic" ${s} src="${iconURL(k,c)}" alt="">`;
