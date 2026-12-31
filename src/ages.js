@@ -2,7 +2,7 @@
 const KINDS=['gap','part','cred','fwd','loan','hedge','chain','salv','sea'];
 /* what the Clockmaker asks for besides pages, debt and fare: [easy, standard, advanced] */
 const ASK=[{},{part:[2,3,4]},{cred:[2,4,5]},{fwd:[2,3,4],cred:[0,1,1]},{loan:[1,2,3],fwd:[0,1,1]},{hedge:[2,4,5],loan:[0,1,1],fwd:[1,2,2]},{chain:[1,2,2],hedge:[0,1,1],fwd:[0,1,1]},{sea:[3,4,5],salv:[1,2,2]}];
-const rkOf=y=>y==FUT?7:ORDER.indexOf(y||1600),rk=()=>S&&S.nv?rkOf(S.era):0,EASE=()=>[.5,1,1.25][lv()],has=k=>S&&S.nv&&(S.era==FUT?['part','fwd','salv','sea'].includes(k):k!='sea')&&(k=='sea'||rk()>=KINDS.indexOf(k))&&k!='gap';
+const rkOf=y=>y==FUT?7:ORDER.indexOf(y||1600),/* a journey keeps the place it had when it began */rk=()=>S&&S.nv?S.ord??rkOf(S.era):0,EASE=()=>[.5,1,1.25][lv()],has=k=>S&&S.nv&&(S.era==FUT?['part','fwd','salv','sea'].includes(k):k!='sea')&&(k=='sea'||rk()>=KINDS.indexOf(k))&&k!='gap';
 const needs=()=>{const o={};if(S&&S.nv)for(const[k,v]of Object.entries(ASK[rk()]))if(v[lv()])o[k]=v[lv()];return o},did=k=>S.k?.[k]||0,met=k=>did(k)>=(needs()[k]||0),spDone=()=>Object.keys(needs()).every(met);
 const RAMP={fare:[1,1.15,1.2,1.35,1.7,1.7,1.8,2.1],road:[.7,.65,1.05,1.15,1.65,1.75,1.8,1.6]};
 const kUp=k=>{S.k??={};S.k[k]=(S.k[k]||0)+1},kDn=(k,n)=>{S.k??={};S.k[k]=Math.max(0,(S.k[k]||0)-n)};
@@ -52,7 +52,7 @@ function chainTurn(m){const h=S.ch;if(!h)return;for(const g in h.p){const p=h.p[
  else if(S.day>h.by&&h.tu){S.ch=null;gift(cost/PESO);tuBad()}else if(S.day>h.by){const v=cost*.55;S.ch=null;gift(v/PESO);acct('inv',v-cost);ouch(cost-v,'line');m.push({k:'chbad',n:(cost-v)/PESO,q:h.n})}}
 /* ---- taking old things apart: no new metal is dug, so it all comes out of what people threw away ---- */
 const LOTS={phones:{n:['Old phones','舊手機'],i:['phone','#6a7488'],o:[['antique',.4],['rgold',.3],['rcopper',.3]]},cells:{n:['Old car batteries','舊車電池'],i:['can','#5a8a6a'],o:[['rlithium',.45],['rcobalt',.35],['rcopper',.2]]},mills:{n:['Old wind turbines','舊風力發電機'],i:['gear','#a8b8c8'],o:[['magnet',.55],['rcopper',.45]]},servers:{n:['Old servers','舊伺服器'],i:['chip','#3a5a7a'],o:[['antique',.35],['rgold',.3],['rcopper',.35]]}};
-function salvOffers(){S.so=[];if(!has('salv')||!GOODS.rcopper)return;/* the city that once bought the most has the most to sell again */const la=S.city=='losangeles';for(const k of shuf(Object.keys(LOTS)).slice(0,la?3:2))S.so.push({k,cost:Math.max(26,worth()*(S.so.length?.42:.26))*PESO*(.85+rnd()*.3),q:.7+rnd()*.55+(la?.12:0)})}
+function salvOffers(){S.so=[];if(!has('salv')||!GOODS.rcopper)return;/* the city that once bought the most has the most to sell again */const la=S.city==(fut()?'havana':'losangeles');for(const k of shuf(Object.keys(LOTS)).slice(0,la?3:2))S.so.push({k,cost:Math.max(26,worth()*(S.so.length?.42:.26))*PESO*(.85+rnd()*.3),q:.7+rnd()*.55+(la?.12:0)})}
 /* what comes out: careful work keeps everything, fast work loses the small, dear bits */
 const lotOut=(o,m,q=o.q)=>LOTS[o.k].o.map(([g,s])=>[g,Math.round(o.cost*q*1.22*s*(m=='care'?1:g=='rcopper'?1.15:.72)/GOODS[g].b)]).filter(x=>x[1]>0),lotVal=l=>l.reduce((a,[g,n])=>a+n*GOODS[g].b,0),peekFee=o=>o.cost*.05,careDays=()=>tuOn('salv')?7:14;
 function peekLot(i){const o=S.so[i];if(!o||o.s||!spend(peekFee(o)))return;o.s=1;return o}
