@@ -155,5 +155,5 @@ o_spice:['Treat year: siu mai and coffee sell high','今年人人想吃好一點
 hardq:['Leaving? Units of electricity travel best.','準備離開？帶「度電」最穩妥'],cash:[['Lucky battery','幸運電池'],['+20 units','開局多 20 度電']],
 upmax:['You already have a whole boat. Still not enough?','你已經有一整條船了，還不夠嗎？'],
 endt:['The attic, a hundred years on. You write six new notes, and loosen one gear.','一百年後的閣樓。你寫了六張新字條，再把一個齒輪扭鬆一點。'],endl:['The last line reads: “Your turn.”','最後一行寫着：「輪到你了。」'],
-note:['The 2126 in this chapter is a story, not a forecast. How high the sea rises, and what happens to the things we throw away, is still being decided, by people alive today.','這一章的 2126 年是故事，並非預測。海面會升多高，丟掉的東西會怎樣，現在還未有定案，要看今天的人怎樣做。'],
+note8:['The 2126 in this chapter is a story, not a forecast. How high the sea rises, and what happens to the things we throw away, is still being decided, by people alive today.','這一章的 2126 年是故事，並非預測。海面會升多高，丟掉的東西會怎樣，現在還未有定案，要看今天的人怎樣做。'],
 wait:['2126 is imagined. The relics you find are real, and their dates and figures are from our own time.','2126 年是想像出來的。你找到的舊物都是真的，年份和數字均來自我們的時代。']}};}
