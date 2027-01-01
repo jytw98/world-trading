@@ -272,6 +272,7 @@ shield:g=>{poly(g,[[2,2],[14,2],[14,8],[8,15],[2,8]],(x)=>x<8?'#4a8ad0':'#2f62a8
 star:g=>poly(g,[[8,0],[10,6],[16,6],[11,10],[13,16],[8,12],[3,16],[5,10],[0,6],[6,6]],(x)=>x<8?'#ffe080':'#e8b030'),
 heart:g=>{ball(g,5,6,3,3,'#e0405a');ball(g,11,6,3,3,'#e0405a');poly(g,[[2,7],[14,7],[8,14]],'#e0405a')},
 sun:g=>{ball(g,8,8,4,4,'#ffc840');for(const[x,y]of[[8,1],[8,14],[1,8],[14,8],[3,3],[13,3],[3,13],[13,13]])r_(g,x,y,1,1,'#ffc840')},
+ice:g=>{for(const[a,b]of[[6,0],[3,5],[-3,5]]){line(g,8-a,8-b,8+a,8+b,'#8ae0ff',2)}ball(g,8,8,2,2,'#ffffff');for(const[x,y]of[[1,8],[14,8],[4,2],[11,2],[4,13],[11,13]])r_(g,x,y,2,2,'#e0faff')},
 moon:g=>{ball(g,8,8,6,6,'#d8e0f8');g.globalCompositeOperation='destination-out';ball(g,11,6,5,5,'#fff');g.globalCompositeOperation='source-over'},
 storm:g=>{ball(g,6,6,4,4,'#8a94b0');ball(g,10,6,5,4,'#a0aac4');poly(g,[[8,9],[11,9],[9,12],[11,12],[6,16],[7,12],[5,12]],'#ffd040')},
 wind:g=>{for(const[y,w]of[[4,10],[8,13],[12,8]]){r_(g,1,y,w,2,'#a8dcf0');r_(g,w,y-2,2,3,'#a8dcf0')}},

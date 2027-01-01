@@ -33,7 +33,7 @@ Open `index.html` in a browser. It is one file with nothing to install, and it w
 - Six players to choose from
 - Easy, Standard and Advanced levels
 - English and Traditional Chinese (Hong Kong written style)
-- 86 original tunes for the ages and their cities, some rearranged for the hidden chapter
+- 87 original tunes for the ages and their cities, some rearranged for the hidden chapter
 
 Some chapters show the slave trade as people of the time lived it. The About page notes that slavery is a crime under international law today.
 
